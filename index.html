@@ -53,6 +53,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 footer{font-size:12px;color:var(--muted);padding:14px 6px 30px;text-align:center}
 @media(max-width:900px){.grid,.grid2{grid-template-columns:1fr}}
 @media print{body{background:#fff}.periods{display:none}.card,.kpi,.alert{box-shadow:none;border:1px solid #e2e8f0}}
+.tprop td.neg{color:var(--red);font-weight:700}
 </style>
 </head>
 <body>
@@ -88,12 +89,31 @@ footer{font-size:12px;color:var(--muted);padding:14px 6px 30px;text-align:center
 </section>
 
 <section class="alerts">
-  <div class="alert red"><b>⚠️ Geradora sem rateio desde Jul/26 — saldo da Biflex caindo</b><span>Desde o ciclo de Jul/26 a UC geradora (Biflex Ind) está com 0% do rateio: toda a geração vai para as outras 7 UCs e a Biflex consome o saldo acumulado. O saldo dela caiu de 145.716 kWh (Mai) para 86.612 kWh (Nov), cerca de 10 mil kWh/mês, o que dá uns 8 meses. Avaliar devolver parte do rateio à geradora antes de o saldo zerar.</span></div>
-  <div class="alert"><b>⚖️ Créditos concentrados na Fazenda 2 e pouco saldo na Fazenda 1</b><span>Fazenda 2 acumula 37.124 kWh com fatura R$ 0,00 desde Ago/26 (~17 meses de consumo). Fazenda 1 tem só 3.718 kWh e teve leituras acumuladas em Jul (11.693 kWh) e Out (12.687 kWh). Com o mesmo rateio de 25% para as duas, vale reequilibrar a favor da Fazenda 1 e da geradora.</span></div>
-  <div class="alert green"><b>✅ Forno incluído no rateio (32%)</b><span>O Forno esgotou os créditos em Jun/26 (fatura de R$ 2.850,68). Com 32% do rateio a partir de Jul, o saldo voltou a subir e chegou a 28.282 kWh em Nov, com faturas de R$ 170–340.</span></div>
-  <div class="alert"><b>ℹ️ Reajuste tarifário de 7,25% (22/10/2026)</b><span>A tarifa mínima residencial passou de R$ 1,146 para R$ 1,225/kWh nas faturas de Nov/26, o que aumenta a economia por kWh compensado. A fatura de Nov/26 da Biflex (R$ 12.436,15) ainda estava em aberto na data desta atualização.</span></div>
+  <div class="alert"><b>🔎 Como funciona o acompanhamento</b><span>Todas as faturas das 8 UCs são lidas e lançadas todo mês. Entradas e saídas de carga nas unidades (como a da Fazenda 1 e a do Forno) não são comunicadas com antecedência e só aparecem quando a fatura chega. Além disso, uma alteração de rateio leva de 1 a 2 ciclos de faturamento para valer na Equatorial. Por isso o rateio é dimensionado com reserva de créditos em cada UC, e não apenas pelo consumo do mês.</span></div>
+  <div class="alert"><b>📉 Uso programado do estoque da geradora</b><span>Na lista de Jun/26 a geradora (Biflex Ind) passou para 0%, para consumir o estoque de créditos acumulado. O acompanhamento mostra o saldo dela caindo de 145.716 kWh (Mai) para 86.612 kWh (Nov), cerca de 10 mil kWh/mês. Mantido o rateio atual, esse saldo acaba em cerca de 8 meses. A proposta de Dez/26 devolve 48% à geradora, para estabilizar o saldo dela.</span></div>
+  <div class="alert"><b>📈 Nova carga na Fazenda 1</b><span>O consumo da Fazenda 1 subiu de ~100 kWh para ~4.500 kWh/mês, com leituras acumuladas em Jul (11.693 kWh) e Out (12.687 kWh). A reserva dela está abaixo de 1 mês, e a proposta passa a Fazenda 1 para 30%. Já a Fazenda 2 acumulou 37.124 kWh, cerca de 21 meses de consumo, e tem fatura de R$ 0,00 desde Ago/26. A proposta reduz a Fazenda 2 para 4%.</span></div>
+  <div class="alert green"><b>✅ Forno incluído no rateio em Jun/26</b><span>O Forno passou a consumir sem ter cota no rateio, e isso foi identificado nas faturas. Os créditos dele acabaram em Jun/26 (fatura de R$ 2.850,68). Com 32% a partir de Jul, o saldo chegou a 28.282 kWh em Nov e as faturas ficaram entre R$ 170 e R$ 340. Com essa reserva formada, a proposta reduz o Forno para 5%.</span></div>
+  <div class="alert"><b>ℹ️ Reajuste tarifário de 7,25% (22/10/2026)</b><span>A tarifa mínima residencial passou de R$ 1,146 para R$ 1,225/kWh nas faturas de Nov/26, o que aumenta a economia por kWh compensado. A fatura de Nov/26 da Biflex (R$ 12.436,15) estava em aberto na data desta atualização.</span></div>
 </section>
 
+<section class="card" style="margin-bottom:var(--gap)">
+  <h3>Proposta de rateio — Dez/2026</h3>
+  <div class="hint">Calculada a partir do consumo compensável dos últimos 12 meses (Dez/25–Nov/26) e do saldo de cada UC na fatura de Nov/26. Geração excedente considerada: 23.000 kWh/mês (média de 12 meses: 24.384).</div>
+  <div style="overflow-x:auto"><table class="tprop">
+    <thead><tr><th>Unidade</th><th class="num">Consumo médio (kWh/mês)</th><th class="num">Saldo Nov/26 (kWh)</th><th class="num">Reserva (meses)</th><th class="num">Rateio atual</th><th class="num">Proposto</th><th class="num">Saldo em 12 meses · atual</th><th class="num">Saldo em 12 meses · proposto</th></tr></thead>
+    <tbody>
+<tr><td>Biflex Ind (Geradora)</td><td class="num">11.526</td><td class="num">86.612</td><td class="num">7,5</td><td class="num">0%</td><td class="num"><b>48%</b></td><td class="num neg">zera em ~8 meses</td><td class="num">80.780</td></tr>
+<tr><td>Alberto Casa</td><td class="num">1.511</td><td class="num">14.680</td><td class="num">9,7</td><td class="num">8%</td><td class="num"><b>6%</b></td><td class="num">18.628</td><td class="num">13.108</td></tr>
+<tr><td>Coplástico Plast</td><td class="num">1.170</td><td class="num">12.394</td><td class="num">10,6</td><td class="num">6%</td><td class="num"><b>5%</b></td><td class="num">14.914</td><td class="num">12.154</td></tr>
+<tr><td>Coplástico Col</td><td class="num">111</td><td class="num">3.247</td><td class="num">29,3</td><td class="num">2%</td><td class="num"><b>1%</b></td><td class="num">7.435</td><td class="num">4.675</td></tr>
+<tr><td>Fazenda 1 (Trop.)</td><td class="num">4.528</td><td class="num">3.718</td><td class="num">0,8</td><td class="num">25%</td><td class="num"><b>30%</b></td><td class="num">18.382</td><td class="num">32.182</td></tr>
+<tr><td>Fazenda 2 (Sam.)</td><td class="num">1.737</td><td class="num">37.124</td><td class="num">21,4</td><td class="num">25%</td><td class="num"><b>4%</b></td><td class="num">85.280</td><td class="num">27.320</td></tr>
+<tr><td>Forno</td><td class="num">1.701</td><td class="num">28.282</td><td class="num">16,6</td><td class="num">32%</td><td class="num"><b>5%</b></td><td class="num">96.190</td><td class="num">21.670</td></tr>
+<tr><td>Alberto Casa 2</td><td class="num">126</td><td class="num">4.786</td><td class="num">38,0</td><td class="num">2%</td><td class="num"><b>1%</b></td><td class="num">8.794</td><td class="num">6.034</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hint" style="margin-top:12px">Critérios: (1) devolver à geradora a cota do próprio consumo, para que o saldo dela pare de cair; (2) reforçar a Fazenda 1, que passou a ter consumo alto; (3) reduzir as UCs com reserva acima de 12 meses (Fazenda 2 e Forno), sem zerar nenhuma. Todas as UCs ficam com pelo menos 1%, para que uma carga nova receba créditos já no primeiro ciclo, sem depender de uma nova alteração de rateio.</div>
+</section>
 <section class="card" style="margin-bottom:var(--gap)">
   <h3>Unidades Consumidoras — ciclo Nov/2026</h3>
   <div class="hint">Valores da última fatura disponível de cada UC</div>
